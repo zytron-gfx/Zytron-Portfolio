@@ -54,31 +54,76 @@
         <div class="container fade-in">
             <h2 class="section-title">My <span>Portfolio</span></h2>
             <p class="section-desc">A selection of my best posters, thumbnails, and graphical works.</p>
-            <div class="portfolio-grid">
+            <!-- Categories View -->
+            <div class="portfolio-grid" id="portfolio-categories">
                 <!-- Professional empty placeholders styled with CSS -->
-                <div class="portfolio-item">
+                <div class="portfolio-item" data-category="logos" data-title="Custom Logos">
+                    <img src="zytronlogo.jpeg" alt="Logo Category" class="category-cover" onerror="this.style.display='none'">
                     <div class="portfolio-overlay">
-                        <h3>Gaming Poster</h3>
+                        <h3>Custom Logos</h3>
                         <p>High Concept Art</p>
                     </div>
                 </div>
-                <div class="portfolio-item">
+                <div class="portfolio-item" data-category="thumbnails" data-title="YouTube Thumbnails">
+                    <img src="essu.jpeg" alt="Thumbnail Category" class="category-cover" onerror="this.style.display='none'">
                     <div class="portfolio-overlay">
-                        <h3>YouTube Thumbnail</h3>
+                        <h3>YouTube Thumbnails</h3>
                         <p>Esports Montage</p>
                     </div>
                 </div>
-                <div class="portfolio-item">
+                <div class="portfolio-item" data-category="tournaments" data-title="Tournament Packages">
+                    <img src="cmt1.jpeg" alt="Tournament Category" class="category-cover" onerror="this.style.display='none'">
                     <div class="portfolio-overlay">
-                        <h3>Stream Overlay</h3>
-                        <p>Twitch Package</p>
+                        <h3>Tournament Packages</h3>
+                        <p>Posters & Roadmap</p>
                     </div>
                 </div>
-                <div class="portfolio-item">
+                <div class="portfolio-item" data-category="overlays" data-title="Stream Overlays">
+                    <img src="stream1.jpg" alt="Overlay Category" class="category-cover" onerror="this.style.display='none'">
                     <div class="portfolio-overlay">
-                        <h3>Character Artwork</h3>
+                        <h3>Stream Overlays</h3>
                         <p>Concept Design</p>
                     </div>
+                </div>
+            </div>
+
+            <!-- Sub Galleries View (Hidden by default) -->
+            <div class="portfolio-galleries hidden" id="portfolio-galleries">
+                <div class="gallery-header">
+                    <button class="btn btn-secondary btn-back" id="btn-back">← Back</button>
+                    <h3 id="gallery-title" class="gallery-title">Gallery</h3>
+                </div>
+                
+                <!-- 1. Custom Logos Gallery -->
+                <div class="gallery-grid hidden" id="gallery-logos">
+                    <!-- Drop your logo images here, just copy the line below and change the src -->
+                    <img src="logo1.jpg.jpeg" alt="Logo 1" class="gallery-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'450\'><rect width=\'100%\' height=\'100%\' fill=\'%23151624\'/><text x=\'50%\' y=\'50%\' font-family=\'Outfit\' font-size=\'30\' fill=\'%238b5cf6\' text-anchor=\'middle\' dy=\'.3em\'>Upload Logo Here</text></svg>'">
+                    <img src="zytronlogo.jpeg" alt="Logo 1" class="gallery-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'450\'><rect width=\'100%\' height=\'100%\' fill=\'%23151624\'/><text x=\'50%\' y=\'50%\' font-family=\'Outfit\' font-size=\'30\' fill=\'%238b5cf6\' text-anchor=\'middle\' dy=\'.3em\'>Upload Logo Here</text></svg>'">
+                </div>
+
+                <!-- 2. YouTube Thumbnails Gallery -->
+                <div class="gallery-grid hidden" id="gallery-thumbnails">
+                    <!-- Drop your thumbnail images here -->
+                    <img src="essu.jpeg" alt="Thumbnail 1" class="gallery-img">
+                </div>
+
+                <!-- 3. Tournament Packages Gallery -->
+                <div class="gallery-grid hidden" id="gallery-tournaments">
+                    <!-- Simply place files named exactly tourney1.jpg, tourney2.jpg, tourney3.jpg, and tourney4.jpg in your folder -->
+                    <img src="cmt1.jpeg" alt="All You Need To Know" class="gallery-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'450\'><rect width=\'100%\' height=\'100%\' fill=\'%23151624\'/><text x=\'50%\' y=\'50%\' font-family=\'Outfit\' font-size=\'30\' fill=\'%238b5cf6\' text-anchor=\'middle\' dy=\'.3em\'>Missing: tourney1.jpg</text></svg>'">
+                    <img src="cmt2.jpeg" alt="Prizepool Expected" class="gallery-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'450\'><rect width=\'100%\' height=\'100%\' fill=\'%23151624\'/><text x=\'50%\' y=\'50%\' font-family=\'Outfit\' font-size=\'30\' fill=\'%238b5cf6\' text-anchor=\'middle\' dy=\'.3em\'>Missing: tourney2.jpg</text></svg>'">
+                    <img src="cmt3.jpeg" alt="Prizepool 3000 INR" class="gallery-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'450\'><rect width=\'100%\' height=\'100%\' fill=\'%23151624\'/><text x=\'50%\' y=\'50%\' font-family=\'Outfit\' font-size=\'30\' fill=\'%238b5cf6\' text-anchor=\'middle\' dy=\'.3em\'>Missing: tourney3.jpg</text></svg>'">
+                    <img src="cmt4.jpeg" alt="Roadmap" class="gallery-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'450\'><rect width=\'100%\' height=\'100%\' fill=\'%23151624\'/><text x=\'50%\' y=\'50%\' font-family=\'Outfit\' font-size=\'30\' fill=\'%238b5cf6\' text-anchor=\'middle\' dy=\'.3em\'>Missing: tourney4.jpg</text></svg>'">
+                    <img src="cmt5.jpeg" alt="Prizepool 3000 INR" class="gallery-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'450\'><rect width=\'100%\' height=\'100%\' fill=\'%23151624\'/><text x=\'50%\' y=\'50%\' font-family=\'Outfit\' font-size=\'30\' fill=\'%238b5cf6\' text-anchor=\'middle\' dy=\'.3em\'>Missing: tourney3.jpg</text></svg>'">
+                    <img src="cmt6.jpeg" alt="Prizepool 3000 INR" class="gallery-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'450\'><rect width=\'100%\' height=\'100%\' fill=\'%23151624\'/><text x=\'50%\' y=\'50%\' font-family=\'Outfit\' font-size=\'30\' fill=\'%238b5cf6\' text-anchor=\'middle\' dy=\'.3em\'>Missing: tourney3.jpg</text></svg>'">
+                    <img src="rs1.jpeg" alt="Prizepool 3000 INR" class="gallery-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'450\'><rect width=\'100%\' height=\'100%\' fill=\'%23151624\'/><text x=\'50%\' y=\'50%\' font-family=\'Outfit\' font-size=\'30\' fill=\'%238b5cf6\' text-anchor=\'middle\' dy=\'.3em\'>Missing: tourney3.jpg</text></svg>'">
+                </div>
+
+                <!-- 4. Stream Overlays Gallery -->
+                <div class="gallery-grid hidden" id="gallery-overlays">
+                    <!-- Drop your overlay images here -->
+                    <img src="stream1.jpg" alt="Overlay 1" class="gallery-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'450\'><rect width=\'100%\' height=\'100%\' fill=\'%23151624\'/><text x=\'50%\' y=\'50%\' font-family=\'Outfit\' font-size=\'30\' fill=\'%238b5cf6\' text-anchor=\'middle\' dy=\'.3em\'>Upload Overlay Here</text></svg>'">
+                   <img src="stream2.png" alt="Overlay 1" class="gallery-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'450\'><rect width=\'100%\' height=\'100%\' fill=\'%23151624\'/><text x=\'50%\' y=\'50%\' font-family=\'Outfit\' font-size=\'30\' fill=\'%238b5cf6\' text-anchor=\'middle\' dy=\'.3em\'>Upload Overlay Here</text></svg>'">
                 </div>
             </div>
         </div>
@@ -93,12 +138,12 @@
                 <!-- Basic -->
                 <div class="pricing-card">
                     <h3 class="package-name">Basic</h3>
-                    <div class="price">Starter</div>
+                    <div class="price">₹100</div>
                     <ul class="features">
-                        <li>1 Professional Thumbnail</li>
-                        <li>High Resolution Delivery</li>
-                        <li>Standard Licensing</li>
-                        <li>2 Revisions</li>
+                        <li>1 Poster & Thumbnail</li>
+                        <li>Basic Resolution</li>
+                        <li>1 Revision</li>
+                        <li>Delivery in 48 Hours</li>
                     </ul>
                     <a href="#contact" class="btn btn-outline">Choose Basic</a>
                 </div>
@@ -107,13 +152,11 @@
                 <div class="pricing-card popular">
                     <div class="ribbon">Most Popular</div>
                     <h3 class="package-name">Standard</h3>
-                    <div class="price">Pro</div>
+                    <div class="price">₹449</div>
                     <ul class="features">
-                        <li>3 Professional Thumbnails</li>
-                        <li>1 Game Poster / Banner</li>
-                        <li>Source Files Included</li>
-                        <li>Unlimited Revisions</li>
-                        <li>Priority Support</li>
+                        <li>4 Posters (Inc. Tournament Roadmap)</li>
+                        <li>High Resolution</li>
+                        <li>Delivery in 24-30 Hours</li>
                     </ul>
                     <a href="#contact" class="btn btn-primary">Choose Standard</a>
                 </div>
@@ -121,15 +164,26 @@
                 <!-- Premium -->
                 <div class="pricing-card">
                     <h3 class="package-name">Premium</h3>
-                    <div class="price">Ultimate</div>
+                    <div class="price">₹749</div>
                     <ul class="features">
-                        <li>Full Stream Package</li>
-                        <li>3 Game Posters</li>
-                        <li>5 Thumbnails</li>
-                        <li>Commercial Licensing</li>
-                        <li>Dedicated 1-on-1 Concepting</li>
+                        <li>Full Tournament Package (Point Table & Certificate)</li>
+                        <li>High Resolution</li>
+                        <li>Delivery in 24 Hours</li>
                     </ul>
                     <a href="#contact" class="btn btn-outline">Choose Premium</a>
+                </div>
+
+                <!-- Ultimate -->
+                <div class="pricing-card ultimate-tier">
+                    <div class="ribbon" style="background: var(--color-blue);">Elite Kit</div>
+                    <h3 class="package-name">Ultimate</h3>
+                    <div class="price">₹999</div>
+                    <ul class="features">
+                        <li>Stream Screens & Overlays</li>
+                        <li>Max Resolution</li>
+                        <li>Delivery in 30 Hours</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline">Choose Ultimate</a>
                 </div>
             </div>
         </div>
@@ -180,6 +234,7 @@
                             <option value="basic">Basic Package</option>
                             <option value="standard">Standard Package</option>
                             <option value="premium">Premium Package</option>
+                            <option value="ultimate">Ultimate Package</option>
                             <option value="custom">Custom Request</option>
                         </select>
                     </div>
@@ -213,6 +268,12 @@
             <p class="copyright">&copy; 2026 <span class="z-red">Z</span>ytron GFX. All rights reserved.</p>
         </div>
     </footer>
+
+    <!-- Image Lightbox Modal -->
+    <div id="image-modal" class="image-modal hidden">
+        <span id="close-modal" class="close-modal">&times;</span>
+        <img class="modal-content" id="modal-img">
+    </div>
 
     <script src="script.js"></script>
 </body>

@@ -73,7 +73,45 @@ document.addEventListener('DOMContentLoaded', () => {
     const fadeElements = document.querySelectorAll('.fade-in');
     fadeElements.forEach(el => observer.observe(el));
 
-    // Form Submission Mock
+    // Portfolio Gallery Logic
+    const portfolioCategories = document.getElementById('portfolio-categories');
+    const portfolioGalleries = document.getElementById('portfolio-galleries');
+    const galleryTitle = document.getElementById('gallery-title');
+    const btnBack = document.getElementById('btn-back');
+    const innerGalleries = document.querySelectorAll('.portfolio-galleries .gallery-grid');
+    const categoryCards = document.querySelectorAll('.portfolio-item');
+
+    if (portfolioCategories && portfolioGalleries) {
+        categoryCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const category = card.getAttribute('data-category');
+                const title = card.getAttribute('data-title');
+                
+                // Hide main categories, show galleries container
+                portfolioCategories.classList.add('hidden');
+                portfolioGalleries.classList.remove('hidden');
+                
+                // Set title
+                galleryTitle.innerText = title;
+                
+                // Hide all inner galleries, show the target one
+                innerGalleries.forEach(g => g.classList.add('hidden'));
+                const targetGallery = document.getElementById('gallery-' + category);
+                if (targetGallery) {
+                    targetGallery.classList.remove('hidden');
+                }
+            });
+        });
+
+        if (btnBack) {
+            btnBack.addEventListener('click', () => {
+                portfolioGalleries.classList.add('hidden');
+                portfolioCategories.classList.remove('hidden');
+            });
+        }
+    }
+
+    // Form Submission powered by FormSubmit
     const contactForm = document.getElementById('contactForm');
     const formStatus = document.getElementById('formStatus');
 
@@ -86,17 +124,56 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.innerText = 'Sending...';
             btn.disabled = true;
 
-            // Simulate API call
-            setTimeout(() => {
+            fetch("https://formsubmit.co/ajax/zytron.gfx@gmail.com", {
+                method: "POST",
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    subject: document.getElementById('subject').value,
+                    message: document.getElementById('message').value
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
                 formStatus.innerHTML = '<span style="color: #10b981;">Message sent successfully! We will get back to you soon.</span>';
                 contactForm.reset();
                 btn.innerText = originalText;
                 btn.disabled = false;
-                
-                setTimeout(() => {
-                    formStatus.innerHTML = '';
-                }, 4000);
-            }, 1500);
+                setTimeout(() => { formStatus.innerHTML = ''; }, 5000);
+            })
+            .catch(error => {
+                formStatus.innerHTML = '<span style="color: #ef4444;">Error sending message. Please try again.</span>';
+                btn.innerText = originalText;
+                btn.disabled = false;
+            });
+        });
+    }
+
+    // Modal Logic for Image Lightbox
+    const modal = document.getElementById('image-modal');
+    const modalImg = document.getElementById('modal-img');
+    const closeModal = document.getElementById('close-modal');
+
+    if (modal && modalImg && closeModal) {
+        document.body.addEventListener('click', (e) => {
+            if (e.target.classList.contains('gallery-img')) {
+                modal.classList.remove('hidden');
+                modalImg.src = e.target.src;
+            }
+        });
+
+        closeModal.addEventListener('click', () => {
+            modal.classList.add('hidden');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.add('hidden');
+            }
         });
     }
 });
